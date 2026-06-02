@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Win!</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0612; /* خلفية احتياطية */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* حاوية الشاشة الكاملة للخلفية */
+.screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* 🖼️ جعل صورتك الخاصة خلفية كاملة للموقع */
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* تجعل الصورة تغطي الشاشة بالكامل بدون تشويه */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* حاوية المحتوى الفخمة المرفوعة فوق الخلفية */
+.win-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2; /* ترفع المحتوى فوق الصورة */
+  text-align: center;
+  padding: 35px 25px;
+  max-width: 420px;
+  width: 85%;
+  background: rgba(15, 6, 25, 0.65); /* صندوق شفاف داكن يعطي غموضاً ويبرز النص فوق صورتك */
+  border: 1.5px solid rgba(168, 85, 247, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(135, 7, 255, 0.2);
+  backdrop-filter: blur(8px); /* تأثير ضبابي ساحر على صورتك الخلفية خلف الصندوق */
+}
+
+/* عنوان الفوز والتبريكات */
+h1 {
+  color: #cbb4df;
+  font-size: 2rem;
+  margin-bottom: 5px;
+  font-style: italic;
+  text-shadow: 0 0 10px rgba(135, 7, 255, 0.6);
+}
+
+.sub-title {
+  color: #a855f7;
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+}
+
+/* 🦇 تنسيق الـ GIF الخاص بالخفاش */
+.bat-gif {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%; /* شكل دائري أنيق */
+  border: 2px solid #8707ff;
+  box-shadow: 0 0 20px rgba(135, 7, 255, 0.6);
+  margin-bottom: 25px;
+}
+
+/* عبارة توجيهية لفتح الهدية الواقعية */
+.instruction {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.secret-word {
+  color: #e9d5ff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  display: inline-block;
+  margin-top: 5px;
+  padding: 5px 15px;
+  border-bottom: 1px dashed #a855f7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+  <!-- 🖼️ صورتك الخاصة كخلفية كاملة للواجهة (اسمها في الكود: your-image.jpg) -->
+  <img src="your-image.jpg" class="bg-image" alt="Background">
+
+  <!-- 🖤 صندوق التهنئة المرفوع فوق الصورة -->
+  <div class="win-box">
+  
+    <!-- 🎉 عناوين التهنئة بالثيم القوطي -->
+    <h1>The Gate Opens...</h1>
+    <p class="sub-title">Congratulations</p>
+
+    <!-- 🦇 صورة قيف الخفاش المتحرك -->
+    <img src="bat.gif" class="bat-gif" alt="Dancing Bat">
+
+    <!-- 🧛 عبارة الفامباير المضحكة والمطورة -->
+    <p class="instruction">
+      Look at you, solving riddles like an ancient vampire! 🦇<br>
+      Now go unlock your box✋🏻
+    </p>
+    
+    <!-- 🔒 الكلمة المفتاحية لفتح قفل الأحرف في الصندوق الفعلي -->
+    <div class="secret-word"></div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
